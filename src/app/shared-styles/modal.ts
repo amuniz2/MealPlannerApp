@@ -1,8 +1,6 @@
-import {
-  StyleSheet,
-} from "react-native";
+import { StyleSheet } from "react-native";
 
-const modal_styles = StyleSheet.create({
+const common_modal_styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: "center",
@@ -12,18 +10,17 @@ const modal_styles = StyleSheet.create({
   input: {
     height: 40,
     borderWidth: 1,
-    borderColor: "#ccc",
     borderRadius: 8,
     fontSize: 14,
     paddingLeft: 10,
     margin: 10,
-    color: "#000000",
   },
   label: {
     textAlign: "left",
     fontSize: 14,
-    fontWeight: "700",
     paddingLeft: 10,
+    fontWeight: "bold"
+
   },
   description: {
     textAlign: "left",
@@ -51,6 +48,9 @@ const modal_styles = StyleSheet.create({
     paddingVertical: 5,
     paddingHorizontal: 10,
   },
+  inputError: {
+    borderColor: "#ff4d4d",
+  },
 });
 
-export default modal_styles;
+export default common_modal_styles;
