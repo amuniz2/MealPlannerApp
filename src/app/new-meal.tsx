@@ -2,16 +2,23 @@ import DateInput from "@/components/functional-components/date-input";
 import { MealItem } from "@/components/functional-components/meal";
 import { useState } from "react";
 import {
-  Button,
   Pressable,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
+  useColorScheme,
   View,
 } from "react-native";
 import { defaultProps } from "../mock-data/default-props";
-import modal_styles from "./shared-styles/modal";
+import common_modal_styles from "./shared-styles/modal";
+import {
+  dark_modal_styles,
+  darkModePlaceholderTextColor,
+} from "./shared-styles/dark-modal";
+import {
+  light_modal_styles,
+  lightModePlaceholderTextColor,
+} from "./shared-styles/light-modal";
 
 interface NewMealProps {
   //  mealAdditionConfirmed?: boolean; // false - it was cancelled, true: it was added, null - in progress
@@ -51,7 +58,7 @@ export default function NewMeal(props: NewMealProps) {
       console.log("setting name error");
       setNameError("Name is required");
       setFormValid(false);
-    }
+    } else setFormValid(true);
   };
 
   const handleSave = () => {
@@ -69,25 +76,29 @@ export default function NewMeal(props: NewMealProps) {
     props.onNewMealCancelled();
   };
 
+  const colorScheme = useColorScheme(); // 'light' or 'dark'
+  const isDarkMode = colorScheme === "dark";
+  const modalStyle = isDarkMode ? dark_modal_styles : light_modal_styles;
+
   return (
-    <View style={modal_styles.container}>
-      <Text style={modal_styles.label}>Name:</Text>
+    <View style={modalStyle.container}>
+      <Text style={modalStyle.label}>Name:</Text>
       <TextInput
-        style={[modal_styles.input, nameError ? modal_styles.inputError : null]}
+        style={modalStyle.input}
         placeholder="New Meal Name"
         value={name}
         onChangeText={(newText) => validateName(newText)}
       ></TextInput>
 
-      <Text style={modal_styles.label}>Description:</Text>
+      <Text style={modalStyle.label}>Description:</Text>
       <TextInput
-        style={modal_styles.input}
+        style={modalStyle.input}
         placeholder="Description of meal"
         value={description}
         onChangeText={(newText) => setDescription(newText)}
       ></TextInput>
 
-      <Text style={modal_styles.label}>
+      <Text style={modalStyle.label}>
         Last Prepared: {lastPrepared?.toLocaleDateString()}
       </Text>
       <DateInput
@@ -95,7 +106,7 @@ export default function NewMeal(props: NewMealProps) {
         setDateValue={lastPreparedDateChange}
       ></DateInput>
 
-      <Text style={modal_styles.label}>
+      <Text style={modalStyle.label}>
         Scheduled: {scheduledDate?.toLocaleDateString()}
       </Text>
       <DateInput
@@ -103,20 +114,28 @@ export default function NewMeal(props: NewMealProps) {
         setDateValue={scheduledDateChange}
       />
 
-      <Text style={modal_styles.label}>Link to recipe:</Text>
+      <Text style={modalStyle.label}>Link to recipe:</Text>
       <TextInput
-        style={modal_styles.input}
+        style={modalStyle.input}
         placeholder="Link to Recipe"
+        placeholderTextColor={darkModePlaceholderTextColor}
+        selectionColor="#2563EB"
+        underlineColorAndroid="transparent"
+        //onFocus={() => setIsFocused(true)}
+        //onBlur={() => setIsFocused(false)}
         value={recipeUrl}
         onChangeText={(newText) => setRecipeUrl(newText)}
       ></TextInput>
 
-      <Pressable style={modal_styles.buttonBar}>
-        <TouchableOpacity style={modal_styles.button} onPress={handleCancel}>
-          <Text style={modal_styles.buttonText}>Cancel</Text>
+      <Pressable style={modalStyle.buttonBar}>
+        <TouchableOpacity style={modalStyle.button} onPress={handleCancel}>
+          <Text style={modalStyle.buttonText}>Cancel</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={modal_styles.buttont} onPress={handleCancel}>
-          <Text style={modal_styles.buttonText} onPress={handleSave}>
+        <TouchableOpacity
+          style={common_modal_styles.button}
+          onPress={handleCancel}
+        >
+          <Text style={modalStyle.buttonText} onPress={handleSave}>
             Save
           </Text>
         </TouchableOpacity>

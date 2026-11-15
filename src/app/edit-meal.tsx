@@ -3,13 +3,15 @@ import { MealItem } from "@/components/functional-components/meal";
 import { useState } from "react";
 import {
   Pressable,
-  StyleSheet,
+  ScrollView,
   Text,
   TextInput,
   TouchableOpacity,
-  View,
+  useColorScheme,
 } from "react-native";
-import modal_styles from "./shared-styles/modal";
+import { dark_modal_styles } from "./shared-styles/dark-modal";
+import { light_modal_styles } from "./shared-styles/light-modal";
+import common_modal_styles from "./shared-styles/modal";
 
 interface EditMealProps {
   mealItem: MealItem;
@@ -37,25 +39,30 @@ function EditMeal(props: EditMealProps) {
     setNewLastPrepared(newDate);
   };
 
+  const colorScheme = useColorScheme(); // 'light' or 'dark'
+  const isDarkMode = colorScheme === "dark";
+  const modalStyle = isDarkMode ? dark_modal_styles : light_modal_styles;
+
   return (
-    <View style={modal_styles.container}>
-      <Text style={modal_styles.label}>Name:</Text>
+    <ScrollView style={modalStyle.container}>
+      <Text style={modalStyle.label}>Name:</Text>
       <TextInput
-        style={modal_styles.input}
-        placeholder="New Meal Name"
+        placeholderTextColor=""
+        style={modalStyle.input}
+        placeholder="Meal Name"
         value={name}
         onChangeText={(newText) => setNewName(newText)}
       ></TextInput>
 
-      <Text style={modal_styles.label}>Description:</Text>
+      <Text style={modalStyle.label}>Description:</Text>
       <TextInput
-        style={modal_styles.input}
+        style={modalStyle.input}
         placeholder="Description of meal"
         value={newDescription ?? description}
         onChangeText={(newText) => setNewDescription(newText)}
       ></TextInput>
 
-      <Text style={modal_styles.label}>
+      <Text style={modalStyle.label}>
         Last Prepared:
         {newLastPrepared ? new Date(newLastPrepared).toLocaleDateString() : ""}
       </Text>
@@ -64,7 +71,7 @@ function EditMeal(props: EditMealProps) {
         setDateValue={lastPreparedDateChange}
       ></DateInput>
 
-      <Text style={modal_styles.label}>
+      <Text style={modalStyle.label}>
         Scheduled:
         {newScheduledDate == undefined
           ? " "
@@ -75,17 +82,17 @@ function EditMeal(props: EditMealProps) {
         setDateValue={scheduledDateChange}
       />
 
-      <Text style={modal_styles.label}>Link to recipe:</Text>
+      <Text style={modalStyle.label}>Link to recipe:</Text>
       <TextInput
-        style={modal_styles.input}
+        style={modalStyle.input}
         placeholder="Link to Recipe"
         value={recipe_url ?? ""}
         onChangeText={(newText) => setNewRecipeUrl(newText)}
       ></TextInput>
 
-      <Pressable style={modal_styles.buttonBar}>
+      <Pressable style={modalStyle.buttonBar}>
         <TouchableOpacity
-          style={modal_styles.button}
+          style={modalStyle.button}
           onPress={() =>
             props.onSaveUpdate(props.mealItem, {
               id: props.mealItem.id,
@@ -97,17 +104,17 @@ function EditMeal(props: EditMealProps) {
             })
           }
         >
-          <Text style={modal_styles.buttonText}>Save</Text>
+          <Text style={modalStyle.buttonText}>Save</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={modal_styles.button}
+          style={common_modal_styles.button}
           onPress={() => props.onSaveUpdate(props.mealItem, null)}
         >
-          <Text style={modal_styles.buttonText}>Cancel</Text>
+          <Text style={modalStyle.buttonText}>Cancel</Text>
         </TouchableOpacity>
       </Pressable>
-    </View>
+    </ScrollView>
   );
 }
 
