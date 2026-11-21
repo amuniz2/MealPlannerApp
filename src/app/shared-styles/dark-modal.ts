@@ -3,7 +3,7 @@ import common_modal_styles from "./modal";
 
 const defaultBackgroundColor = "#160438";
 const defaultBorderColor = "#ffffff";
-export const darkModePlaceholderTextColor = "#ffffff48";
+export const darkModePlaceholderTextColor = "#ffffff5e";
 
 export const dark_modal_styles = StyleSheet.create({
   container: {

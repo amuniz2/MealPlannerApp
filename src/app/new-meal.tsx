@@ -10,7 +10,6 @@ import {
   View,
 } from "react-native";
 import { defaultProps } from "../mock-data/default-props";
-import common_modal_styles from "./shared-styles/modal";
 import {
   dark_modal_styles,
   darkModePlaceholderTextColor,
@@ -19,6 +18,7 @@ import {
   light_modal_styles,
   lightModePlaceholderTextColor,
 } from "./shared-styles/light-modal";
+import common_modal_styles from "./shared-styles/modal";
 
 interface NewMealProps {
   //  mealAdditionConfirmed?: boolean; // false - it was cancelled, true: it was added, null - in progress
@@ -86,7 +86,13 @@ export default function NewMeal(props: NewMealProps) {
       <TextInput
         style={modalStyle.input}
         placeholder="New Meal Name"
+        placeholderTextColor={
+          isDarkMode
+            ? darkModePlaceholderTextColor
+            : lightModePlaceholderTextColor
+        }
         value={name}
+        multiline={true}
         onChangeText={(newText) => validateName(newText)}
       ></TextInput>
 
@@ -94,6 +100,12 @@ export default function NewMeal(props: NewMealProps) {
       <TextInput
         style={modalStyle.input}
         placeholder="Description of meal"
+        placeholderTextColor={
+          isDarkMode
+            ? darkModePlaceholderTextColor
+            : lightModePlaceholderTextColor
+        }
+        multiline={true}
         value={description}
         onChangeText={(newText) => setDescription(newText)}
       ></TextInput>
@@ -118,7 +130,11 @@ export default function NewMeal(props: NewMealProps) {
       <TextInput
         style={modalStyle.input}
         placeholder="Link to Recipe"
-        placeholderTextColor={darkModePlaceholderTextColor}
+        placeholderTextColor={
+          isDarkMode
+            ? darkModePlaceholderTextColor
+            : lightModePlaceholderTextColor
+        }
         selectionColor="#2563EB"
         underlineColorAndroid="transparent"
         //onFocus={() => setIsFocused(true)}
