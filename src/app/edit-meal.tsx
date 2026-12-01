@@ -10,8 +10,14 @@ import {
   useColorScheme,
   View,
 } from "react-native";
-import { dark_modal_styles } from "./shared-styles/dark-modal";
-import { light_modal_styles } from "./shared-styles/light-modal";
+import {
+  dark_modal_styles,
+  darkModePlaceholderTextColor,
+} from "./shared-styles/dark-modal";
+import {
+  light_modal_styles,
+  lightModePlaceholderTextColor,
+} from "./shared-styles/light-modal";
 import common_modal_styles from "./shared-styles/modal";
 
 interface EditMealProps {
@@ -43,13 +49,15 @@ function EditMeal(props: EditMealProps) {
   const colorScheme = useColorScheme(); // 'light' or 'dark'
   const isDarkMode = colorScheme === "dark";
   const modalStyle = isDarkMode ? dark_modal_styles : light_modal_styles;
-
+  const placeHolderTextColor = isDarkMode
+    ? darkModePlaceholderTextColor
+    : lightModePlaceholderTextColor;
   return (
     <View style={modalStyle.container}>
       <ScrollView style={modalStyle.container}>
         <Text style={modalStyle.label}>Name:</Text>
         <TextInput
-          placeholderTextColor=""
+          placeholderTextColor={placeHolderTextColor}
           style={modalStyle.input}
           placeholder="Meal Name"
           multiline={true}
@@ -60,6 +68,7 @@ function EditMeal(props: EditMealProps) {
         <Text style={modalStyle.label}>Description:</Text>
         <TextInput
           style={modalStyle.input}
+          placeholderTextColor={placeHolderTextColor}
           placeholder="Description of meal"
           value={newDescription ?? description}
           multiline={true}
@@ -91,6 +100,7 @@ function EditMeal(props: EditMealProps) {
         <Text style={modalStyle.label}>Link to recipe:</Text>
         <TextInput
           style={modalStyle.input}
+          placeholderTextColor={placeHolderTextColor}
           placeholder="Link to Recipe"
           value={recipe_url ?? ""}
           onChangeText={(newText) => setNewRecipeUrl(newText)}

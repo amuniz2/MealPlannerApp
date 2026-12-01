@@ -1,5 +1,6 @@
 import NewMeal from "@/app/new-meal";
 import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
+import { DATA } from "@/mock-data/data";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useState } from "react";
 import {
@@ -10,14 +11,14 @@ import {
   StyleSheet,
   Text,
   TouchableOpacity,
+  useColorScheme,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import Footer from "../components/layout/footer";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { MealItem } from "../components/functional-components/meal";
+import Footer from "../components/layout/footer";
 import Header from "../components/layout/header";
 import EditMeal from "./edit-meal";
-import { DATA } from "@/mock-data/data";
 
 function HomeScreen() {
   const [nextId, setnextId] = useState<number>(0);
@@ -25,6 +26,8 @@ function HomeScreen() {
   const [mealUpdated, setMealUpdated] = useState(false);
   const [mealList, setMealList] = useState<MealItem[]>([]);
   const [mealDeleted, setMealDeleted] = useState(false);
+  const colorScheme = useColorScheme(); // 'light' or 'dark'
+  const isDarkMode = colorScheme === "dark";
   const onMealAdded = (newMeal: MealItem | undefined) => {
     // console.log("Handling closing of meal addition");
     if (newMeal) {
@@ -58,7 +61,6 @@ function HomeScreen() {
     let loadedData: MealItem[] = [];
     const getData = async () => {
       try {
-        // console.log("loading saved meals");
         if (useMockedData) {
           loadedData = DATA;
         } else {
@@ -98,9 +100,17 @@ function HomeScreen() {
       updateData();
     }
   }, [mealList, addingMeal, mealDeleted, mealUpdated]);
-  const renderItem: ListRenderItem<MealItem> = ({ item, index }) => {
-    const backgroundColor = index % 2 === 0 ? "#ffffff" : "#f0f0f0";
 
+  const itemBackgroundColor = (isDarkMode: boolean, index: number): string =>
+    isDarkMode
+      ? index % 2 === 0
+        ? "#c7d5f0"
+        : "#1C1C1E"
+      : index % 2 === 0
+        ? "#c7d5f0"
+        : "#f0f0f0";
+
+  const renderItem: ListRenderItem<MealItem> = ({ item, index }) => {
     const findIndexOfItem = (mealItem: MealItem) => {
       return mealList?.findIndex((x) => x.id === mealItem.id);
     };
@@ -146,23 +156,32 @@ function HomeScreen() {
       };
       confirmDeletion();
     };
+    const itemColor = itemBackgroundColor(isDarkMode, index);
+    const itemContentColor = isDarkMode ? "#ffffff" : "#121212";
+
     return (
-      <View style={[styles.item, { backgroundColor }]}>
-        <Text style={styles.mealTitle}>{item.name}</Text>
+      <View style={[styles.item, { backgroundColor: itemColor }]}>
+        <Text style={[styles.mealTitle, { color: itemContentColor }]}>
+          {item.name}
+        </Text>
         {item.last_prepared && (
-          <Text style={styles.content}>
+          <Text style={[styles.content, { color: itemContentColor }]}>
             Date Last Prepared:{" "}
             {new Date(item.last_prepared).toLocaleDateString()}
           </Text>
         )}
         {item.next_scheduled && (
-          <Text style={styles.content}>
+          <Text style={[styles.content, { color: itemContentColor }]}>
             Scheduled For: {new Date(item.next_scheduled).toLocaleDateString()}
           </Text>
         )}
-        <Text style={styles.description}>{item.description}</Text>
+        <Text style={[styles.description, { color: itemContentColor }]}>
+          {item.description}
+        </Text>
         {item.recipe_url && (
-          <Text style={styles.content}>Recipe: {item.recipe_url}</Text>
+          <Text style={[styles.content, { color: itemContentColor }]}>
+            Recipe: {item.recipe_url}
+          </Text>
         )}
         <Pressable style={styles.buttonBar}>
           <TouchableOpacity
@@ -182,31 +201,40 @@ function HomeScreen() {
     );
   };
   return (
-    <SafeAreaView style={styles.container}>
-      <Header></Header>
-      {!addingMeal && !updatingMeal && (
-        <FlatList
-          data={mealList ? [...mealList] : []}
-          renderItem={renderItem}
-          keyExtractor={(item) => String(item.id)}
-        />
-      )}
-      {addingMeal && (
-        <NewMeal
-          onNewMealCancelled={onNewMealCancelled}
-          onNewMealClosed={onMealAdded}
-        ></NewMeal>
-      )}
-      {updatingMeal && (
-        <EditMeal mealItem={updatingMeal} onSaveUpdate={updateMeal}></EditMeal>
-      )}
-      {!addingMeal && !updatingMeal && (
-        <Footer
-          adding={addingMeal}
-          onChangeAddingStatus={setAddingMeal}
-        ></Footer>
-      )}
-    </SafeAreaView>
+    <SafeAreaProvider>
+      <View
+        style={{ flex: 1, backgroundColor: isDarkMode ? "#121212" : "#ffffff" }}
+      >
+        <SafeAreaView style={styles.container}>
+          <Header></Header>
+          {!addingMeal && !updatingMeal && (
+            <FlatList
+              data={mealList ? [...mealList] : []}
+              renderItem={renderItem}
+              keyExtractor={(item) => String(item.id)}
+            />
+          )}
+          {addingMeal && (
+            <NewMeal
+              onNewMealCancelled={onNewMealCancelled}
+              onNewMealClosed={onMealAdded}
+            ></NewMeal>
+          )}
+          {updatingMeal && (
+            <EditMeal
+              mealItem={updatingMeal}
+              onSaveUpdate={updateMeal}
+            ></EditMeal>
+          )}
+          {!addingMeal && !updatingMeal && (
+            <Footer
+              adding={addingMeal}
+              onChangeAddingStatus={setAddingMeal}
+            ></Footer>
+          )}
+        </SafeAreaView>
+      </View>
+    </SafeAreaProvider>
   );
 }
 
@@ -263,7 +291,7 @@ const styles = StyleSheet.create({
     // Spacing
     paddingHorizontal: 10,
     gap: 12, // Modern way to add spacin
-    backgroundColor: "#c2dbf5",
+    backgroundColor: "#c7d5f0",
     borderColor: "#1b5ea7",
     borderWidth: 1,
   },
@@ -276,6 +304,8 @@ const styles = StyleSheet.create({
   buttonText: {
     paddingVertical: 5,
     paddingHorizontal: 10,
+    fontWeight: 800,
+    color: "#121212",
   },
 });
 

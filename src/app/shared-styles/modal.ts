@@ -29,7 +29,7 @@ const common_modal_styles = StyleSheet.create({
     fontWeight: "600",
   },
   buttonBar: {
-    flex: .2,
+    flex: .1,
     flexDirection: "row",
     alignItems: "center", // Centers buttons vertically in the row
 
@@ -43,6 +43,7 @@ const common_modal_styles = StyleSheet.create({
     paddingVertical: 5,
     paddingHorizontal: 15,
     borderRadius: 8,
+    fontWeight: "bold"
     //backgroundColor: "#a0000000",
   },
   buttonText: {

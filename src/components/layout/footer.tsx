@@ -1,5 +1,5 @@
 import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
-import { Button, StyleSheet, View } from "react-native";
+import { Button, StyleSheet, useColorScheme, View } from "react-native";
 
 interface ChangingStateProps {
   adding: boolean; // The state value passed down
@@ -10,10 +10,16 @@ export default function Footer({
   adding,
   onChangeAddingStatus,
 }: ChangingStateProps) {
+  const colorScheme = useColorScheme(); // 'light' or 'dark'
+  const isDarkMode = colorScheme === "dark";
+
   return (
     <View style={styles.footer}>
       {!adding && (
-        <Button title="Add" onPress={() => onChangeAddingStatus?.(true)}></Button>
+        <Button
+          title="Add"
+          onPress={() => onChangeAddingStatus?.(true)}
+        ></Button>
       )}
     </View>
   );

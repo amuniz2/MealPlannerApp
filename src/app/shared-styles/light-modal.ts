@@ -1,7 +1,12 @@
 import { StyleSheet } from "react-native";
 import common_modal_styles from "./modal";
 
-export const lightModePlaceholderTextColor = "#877f48";
+const defaultBackgroundColor = "#160438";
+const defaultInputBackgroundColor = "#ffffff";
+const defaultBorderColor = "#d1d5db";
+export const lightModeTextColor = "#111827";
+export const lightModePlaceholderTextColor = "#6B7280";
+
 
 export const light_modal_styles = StyleSheet.create({
   container: {
@@ -9,15 +14,17 @@ export const light_modal_styles = StyleSheet.create({
   },
   input: {
     ...common_modal_styles.input,
-    borderColor: "white",
-    color: "white",
-    backgroundColor: "black",
+    borderColor: defaultBorderColor,
+    color: lightModeTextColor,
+    backgroundColor: defaultInputBackgroundColor,
   },
   label: {
     ...common_modal_styles.label,
+    color: lightModeTextColor
   },
   description: {
     ...common_modal_styles.description,
+    color: lightModeTextColor
   },
   buttonBar: {
     ...common_modal_styles.buttonBar,
