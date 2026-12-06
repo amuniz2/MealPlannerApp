@@ -35,7 +35,7 @@ export const dark_modal_styles = StyleSheet.create({
   },
   buttonText: {
     ...common_modal_styles.buttonText,
-    color: "white",
+    color: "#cecece",
   },
   inputError: {
     ...common_modal_styles.inputError,

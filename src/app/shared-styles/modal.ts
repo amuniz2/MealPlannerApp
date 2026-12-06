@@ -49,6 +49,7 @@ const common_modal_styles = StyleSheet.create({
   buttonText: {
     paddingVertical: 5,
     paddingHorizontal: 10,
+    fontWeight: "bold",
   },
   inputError: {
     borderColor: "#ff4d4d",

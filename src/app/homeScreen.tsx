@@ -1,6 +1,7 @@
 import NewMeal from "@/app/new-meal";
 import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
 import { DATA } from "@/mock-data/data";
+import AntDesign from "@expo/vector-icons/AntDesign";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useState } from "react";
 import {
@@ -16,7 +17,6 @@ import {
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { MealItem } from "../components/functional-components/meal";
-import Footer from "../components/layout/footer";
 import Header from "../components/layout/header";
 import EditMeal from "./edit-meal";
 
@@ -102,21 +102,17 @@ function HomeScreen() {
   }, [mealList, addingMeal, mealDeleted, mealUpdated]);
 
   const itemBackgroundColor = (isDarkMode: boolean, index: number): string =>
-    isDarkMode
-      ? index % 2 === 0
-        ? "#c7d5f0"
-        : "#1C1C1E"
-      : index % 2 === 0
-        ? "#c7d5f0"
-        : "#f0f0f0";
+    isDarkMode ? "#1C1C1E" : "#c7d5f0";
+
+  const Separator = () => (
+    <View
+      style={isDarkMode ? styles.lightMealSeparator : styles.darkMealSeparator}
+    />
+  );
 
   const renderItem: ListRenderItem<MealItem> = ({ item, index }) => {
     const findIndexOfItem = (mealItem: MealItem) => {
       return mealList?.findIndex((x) => x.id === mealItem.id);
-    };
-
-    const editSelectedMeal = (item: MealItem) => {
-      return <EditMeal mealItem={item} onSaveUpdate={updateMeal} />;
     };
 
     const confirmThenDeleteMeal = (item: MealItem) => {
@@ -158,23 +154,17 @@ function HomeScreen() {
     };
     const itemColor = itemBackgroundColor(isDarkMode, index);
     const itemContentColor = isDarkMode ? "#ffffff" : "#121212";
+    const iconSize = 16;
+
+    const unschedule = (meal: MealItem) => {
+      updateMeal(meal, { ...meal, next_scheduled: undefined });
+    };
 
     return (
       <View style={[styles.item, { backgroundColor: itemColor }]}>
         <Text style={[styles.mealTitle, { color: itemContentColor }]}>
           {item.name}
         </Text>
-        {item.last_prepared && (
-          <Text style={[styles.content, { color: itemContentColor }]}>
-            Date Last Prepared:{" "}
-            {new Date(item.last_prepared).toLocaleDateString()}
-          </Text>
-        )}
-        {item.next_scheduled && (
-          <Text style={[styles.content, { color: itemContentColor }]}>
-            Scheduled For: {new Date(item.next_scheduled).toLocaleDateString()}
-          </Text>
-        )}
         <Text style={[styles.description, { color: itemContentColor }]}>
           {item.description}
         </Text>
@@ -183,18 +173,50 @@ function HomeScreen() {
             Recipe: {item.recipe_url}
           </Text>
         )}
+        {item.last_prepared && (
+          <Text style={[styles.content, { color: itemContentColor }]}>
+            Date Last Prepared:{" "}
+            {new Date(item.last_prepared).toLocaleDateString()}
+          </Text>
+        )}
+        {item.next_scheduled && (
+          <View style={styles.editableRow}>
+            <Text style={[styles.content, { color: itemContentColor }]}>
+              Scheduled For:{" "}
+              {new Date(item.next_scheduled).toLocaleDateString()}
+            </Text>
+            <Pressable>
+              <TouchableOpacity
+                style={styles.button}
+                onPress={() => unschedule(item)}
+              >
+                <AntDesign
+                  name="clear"
+                  size={iconSize}
+                  color={isDarkMode ? "#cecece" : "#121212"}
+                />
+              </TouchableOpacity>
+            </Pressable>
+          </View>
+        )}
         <Pressable style={styles.buttonBar}>
           <TouchableOpacity
             style={styles.button}
             onPress={() => setUpdatingMeal(item)}
           >
-            <Text style={styles.buttonText}>Edit</Text>
+            {/*<Text style={styles.buttonText}>Edit</Text> */}
+            <AntDesign
+              name="edit"
+              size={iconSize}
+              color={isDarkMode ? "#cecece" : "#121212"}
+            />
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.button}
             onPress={() => confirmThenDeleteMeal(item)}
           >
-            <Text style={styles.buttonText}>Delete</Text>
+            <AntDesign name="delete" size={iconSize} color="black" />
+            {/*<Text style={styles.buttonText}>Delete</Text>*/}
           </TouchableOpacity>
         </Pressable>
       </View>
@@ -206,12 +228,16 @@ function HomeScreen() {
         style={{ flex: 1, backgroundColor: isDarkMode ? "#121212" : "#ffffff" }}
       >
         <SafeAreaView style={styles.container}>
-          <Header></Header>
+          <Header
+            adding={addingMeal}
+            onChangeAddingStatus={setAddingMeal}
+          ></Header>
           {!addingMeal && !updatingMeal && (
             <FlatList
               data={mealList ? [...mealList] : []}
               renderItem={renderItem}
               keyExtractor={(item) => String(item.id)}
+              ItemSeparatorComponent={Separator}
             />
           )}
           {addingMeal && (
@@ -225,12 +251,6 @@ function HomeScreen() {
               mealItem={updatingMeal}
               onSaveUpdate={updateMeal}
             ></EditMeal>
-          )}
-          {!addingMeal && !updatingMeal && (
-            <Footer
-              adding={addingMeal}
-              onChangeAddingStatus={setAddingMeal}
-            ></Footer>
           )}
         </SafeAreaView>
       </View>
@@ -289,23 +309,34 @@ const styles = StyleSheet.create({
     alignItems: "center", // Centers buttons vertically in the row
 
     // Spacing
-    paddingHorizontal: 10,
-    gap: 12, // Modern way to add spacin
-    backgroundColor: "#c7d5f0",
-    borderColor: "#1b5ea7",
-    borderWidth: 1,
+    padding: 10,
+    gap: 12, // Modern way to add spacing
   },
   button: {
     paddingVertical: 5,
     paddingHorizontal: 15,
+
+    backgroundColor: "#c7d5f0",
     borderRadius: 8,
-    backgroundColor: "#a0000000",
   },
   buttonText: {
     paddingVertical: 5,
     paddingHorizontal: 10,
-    fontWeight: 800,
+    fontWeight: "bold",
     color: "#121212",
+  },
+  darkMealSeparator: {
+    borderWidth: 1,
+    borderColor: "#121212",
+  },
+  lightMealSeparator: {
+    borderWidth: 1,
+    borderColor: "#FEFEFE",
+  },
+  editableRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
   },
 });
 

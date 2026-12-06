@@ -6,9 +6,12 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  TouchableOpacity,
+  useColorScheme,
   View,
 } from "react-native";
 import { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
+import AntDesign from "@expo/vector-icons/AntDesign";
 
 export interface DateInputProps {
   dateValue: Date; // current date value
@@ -35,10 +38,21 @@ export default function DateInput(props: DateInputProps) {
       });
     }
   };
-
+  const iconSize = 16;
+  const colorScheme = useColorScheme(); // 'light' or 'dark'
+  const isDarkMode = colorScheme === "dark";
   return (
     <View style={{ padding: 24 }}>
-      <Button title="Select Date" onPress={showAndroidPicker} />
+      <Pressable>
+        <TouchableOpacity onPress={showAndroidPicker}>
+          <AntDesign
+            name="calendar"
+            size={iconSize}
+            color={isDarkMode ? "#cecece" : "#121212"}
+          />
+        </TouchableOpacity>
+      </Pressable>
+
       {/*<Text>Selected: {dateValue.toLocaleDateString()}</Text> */}
     </View>
   );

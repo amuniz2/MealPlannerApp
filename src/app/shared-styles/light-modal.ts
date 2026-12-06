@@ -34,6 +34,7 @@ export const light_modal_styles = StyleSheet.create({
   },
   buttonText: {
     ...common_modal_styles.buttonText,
+    color: "#121212"
   },
   inputError: {
     ...common_modal_styles.inputError,
