@@ -1,24 +1,23 @@
 import DateInput from "@/components/functional-components/date-input";
 import { MealItem } from "@/components/functional-components/meal";
+import ModalButtonBar from "@/components/layout/modal-button-bar";
 import { useState } from "react";
 import {
-  Pressable,
   ScrollView,
   Text,
   TextInput,
-  TouchableOpacity,
   useColorScheme,
   View,
 } from "react-native";
 import {
   dark_modal_styles,
   darkModePlaceholderTextColor,
-} from "./shared-styles/dark-modal";
+} from "../shared-styles/dark-modal";
 import {
   light_modal_styles,
   lightModePlaceholderTextColor,
-} from "./shared-styles/light-modal";
-import common_modal_styles from "./shared-styles/modal";
+} from "../shared-styles/light-modal";
+import common_modal_styles from "../shared-styles/modal";
 
 interface EditMealProps {
   mealItem: MealItem;
@@ -54,7 +53,10 @@ function EditMeal(props: EditMealProps) {
     : lightModePlaceholderTextColor;
   return (
     <View style={modalStyle.container}>
-      <ScrollView style={modalStyle.container}>
+      <ScrollView
+        style={common_modal_styles.scrollView}
+        contentContainerStyle={common_modal_styles.scrollViewContainer}
+      >
         <Text style={modalStyle.label}>Name:</Text>
         <TextInput
           placeholderTextColor={placeHolderTextColor}
@@ -106,30 +108,20 @@ function EditMeal(props: EditMealProps) {
           onChangeText={(newText) => setNewRecipeUrl(newText)}
         ></TextInput>
       </ScrollView>
-      <Pressable style={modalStyle.buttonBar}>
-        <TouchableOpacity
-          style={modalStyle.button}
-          onPress={() =>
-            props.onSaveUpdate(props.mealItem, {
-              id: props.mealItem.id,
-              name: newName,
-              description: newDescription,
-              recipe_url: newRecipeUrl,
-              last_prepared: newLastPrepared,
-              next_scheduled: newScheduledDate,
-            })
-          }
-        >
-          <Text style={modalStyle.buttonText}>Save</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={common_modal_styles.button}
-          onPress={() => props.onSaveUpdate(props.mealItem, null)}
-        >
-          <Text style={modalStyle.buttonText}>Cancel</Text>
-        </TouchableOpacity>
-      </Pressable>
+      <ModalButtonBar
+        inDarkMode={isDarkMode}
+        save={() =>
+          props.onSaveUpdate(props.mealItem, {
+            id: props.mealItem.id,
+            name: newName,
+            description: newDescription,
+            recipe_url: newRecipeUrl,
+            last_prepared: newLastPrepared,
+            next_scheduled: newScheduledDate,
+          })
+        }
+        cancel={() => props.onSaveUpdate(props.mealItem, null)}
+      ></ModalButtonBar>
     </View>
   );
 }

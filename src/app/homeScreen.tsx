@@ -310,7 +310,7 @@ const styles = StyleSheet.create({
 
     // Spacing
     padding: 10,
-    gap: 12, // Modern way to add spacing
+    columnGap: 12, // Modern way to add spacing
   },
   button: {
     paddingVertical: 5,
