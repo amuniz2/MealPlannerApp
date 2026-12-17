@@ -2,10 +2,19 @@ import { StyleSheet } from "react-native";
 
 const common_modal_styles = StyleSheet.create({
   container: {
-    flex: 1,
-    justifyContent: "center",
-    alignContent: "space-between",
+    justifyContent: "space-between",
+    alignItems: "stretch",
     borderWidth: 2,
+    flex: 1,
+  },
+  scrollViewContainer: {
+    justifyContent: "space-between",
+    alignItems: "stretch",
+  },
+  scrollView: {
+    //flex: 10,
+
+    flex: 10,
   },
   input: {
     height: 40,
@@ -19,8 +28,7 @@ const common_modal_styles = StyleSheet.create({
     textAlign: "left",
     fontSize: 14,
     paddingLeft: 10,
-    fontWeight: "bold"
-
+    fontWeight: "bold",
   },
   description: {
     textAlign: "left",
@@ -28,22 +36,24 @@ const common_modal_styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "600",
   },
-  buttonBar: {
-    flex: .1,
-    flexDirection: "row",
-    alignItems: "center", // Centers buttons vertically in the row
-
-    // Spacing
-    paddingHorizontal: 10,
-    gap: 12, // Modern way to add spacin
+  buttonBarContainer: {
+    //flex: 1,
     borderTopColor: "#708abb",
     borderTopWidth: 2,
+  },
+  buttonBar: {
+    flexDirection: "row",
+    justifyContent: "flex-start",
+    alignItems: "flex-end",
+
+    // Spacing
+    columnGap: 12, // Modern way to add spacing
   },
   button: {
     paddingVertical: 5,
     paddingHorizontal: 15,
     borderRadius: 8,
-    fontWeight: "bold"
+    fontWeight: "bold",
     //backgroundColor: "#a0000000",
   },
   buttonText: {

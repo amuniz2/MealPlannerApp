@@ -1,11 +1,12 @@
 import { StyleSheet } from "react-native";
+import { light_modal_styles } from "./light-modal";
 import common_modal_styles from "./modal";
 
 const defaultBackgroundColor = "#160438";
 const defaultBorderColor = "#ffffff";
-export const darkModePlaceholderTextColor = "#d3d3d3";
+const darkModePlaceholderTextColor = "#d3d3d3";
 
-export const dark_modal_styles = StyleSheet.create({
+const dark_modal_styles = StyleSheet.create({
   container: {
     ...common_modal_styles.container,
     backgroundColor: defaultBackgroundColor,
@@ -17,7 +18,6 @@ export const dark_modal_styles = StyleSheet.create({
     color: "#d1f3bc",
 
     //backgroundColor: "black",
-    
   },
   label: {
     ...common_modal_styles.label,
@@ -26,6 +26,9 @@ export const dark_modal_styles = StyleSheet.create({
   },
   description: {
     ...common_modal_styles.description,
+  },
+  buttonBarContainer: {
+    ...common_modal_styles.buttonBarContainer
   },
   buttonBar: {
     ...common_modal_styles.buttonBar,
@@ -42,3 +45,4 @@ export const dark_modal_styles = StyleSheet.create({
   },
 });
 
+export { dark_modal_styles, light_modal_styles, darkModePlaceholderTextColor };

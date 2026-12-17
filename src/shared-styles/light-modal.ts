@@ -26,6 +26,10 @@ export const light_modal_styles = StyleSheet.create({
     ...common_modal_styles.description,
     color: lightModeTextColor
   },
+  buttonBarContainer: {
+    ...common_modal_styles.buttonBarContainer,
+    backgroundColor: "#d1d5db"
+  },
   buttonBar: {
     ...common_modal_styles.buttonBar,
   },
